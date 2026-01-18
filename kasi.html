@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasi Docs - The Privacy-First Budget Manager</title>
+    <meta name="description" content="Kasi is a lightweight, open-source expense tracking solution. Self-hosted, Privacy-first, and PWA ready.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root { --bg-body: #0f172a; --bg-panel: #1e293b; --primary: #22d3ee; --text-main: #f8fafc; --text-muted: #94a3b8; --border: #334155; --code-bg: #020617; }
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg-body); color: var(--text-main); line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Header */
+        .doc-header { border-bottom: 1px solid var(--border); padding: 20px 0; position: sticky; top: 0; background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(10px); z-index: 100; }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 700; color: white; text-decoration: none; }
+        .logo span { color: var(--primary); }
+        .nav-links a { margin-left: 20px; color: var(--text-muted); text-decoration: none; font-size: 0.9rem; font-weight: 600; }
+        .nav-links a:hover { color: var(--primary); }
+
+        /* Hero */
+        .doc-hero { padding: 80px 0 60px; border-bottom: 1px solid var(--border); }
+        h1 { font-size: 2.8rem; margin-bottom: 20px; line-height: 1.2; }
+        .badge { background: rgba(34, 211, 238, 0.1); color: var(--primary); padding: 5px 12px; border-radius: 50px; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; margin-bottom: 15px; display: inline-block; }
+        
+        /* Sections */
+        section { padding: 60px 0; border-bottom: 1px solid var(--border); }
+        h2 { font-size: 1.8rem; margin-bottom: 25px; color: white; display: flex; align-items: center; gap: 12px; }
+        h2 i { color: var(--primary); font-size: 1.4rem; }
+        h3 { font-size: 1.3rem; margin: 30px 0 15px; color: #e2e8f0; }
+        p { color: var(--text-muted); margin-bottom: 15px; font-size: 1.05rem; }
+        ul { margin-left: 20px; margin-bottom: 20px; color: var(--text-muted); }
+        li { margin-bottom: 8px; }
+        strong { color: #f1f5f9; }
+
+        /* Feature Grid */
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; margin-top: 30px; }
+        .feature-card { background: var(--bg-panel); padding: 25px; border-radius: 12px; border: 1px solid var(--border); }
+        .feature-card i { color: var(--primary); font-size: 1.5rem; margin-bottom: 15px; }
+
+        /* Phases / Steps */
+        .phase-badge { background: var(--border); color: white; padding: 4px 10px; border-radius: 4px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; display: inline-block; }
+        .step-box { background: rgba(255,255,255,0.03); padding: 20px; border-radius: 8px; border-left: 4px solid var(--primary); margin-bottom: 20px; }
+        
+        /* Code Blocks */
+        .code-block { background: var(--code-bg); padding: 25px; border-radius: 8px; border: 1px solid var(--border); font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; overflow-x: auto; margin: 20px 0; position: relative; color: #a5b4fc; }
+        .code-header { position: absolute; top: 0; right: 0; background: var(--border); padding: 4px 12px; font-size: 0.75rem; border-bottom-left-radius: 8px; color: #cbd5e1; }
+
+        /* Pricing Grid */
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 40px; }
+        .price-card { background: var(--bg-panel); padding: 30px; border-radius: 12px; border: 1px solid var(--border); position: relative; }
+        .price-card.featured { border-color: var(--primary); box-shadow: 0 0 20px rgba(34, 211, 238, 0.1); }
+        .price-title { font-size: 1.2rem; font-weight: 600; margin-bottom: 10px; color: white; }
+        .price-amount { font-size: 2.5rem; font-weight: 700; color: white; margin: 20px 0; }
+        .price-amount span { font-size: 1rem; color: var(--text-muted); font-weight: 400; }
+        .price-list { list-style: none; margin: 20px 0; }
+        .price-list li { margin-bottom: 10px; color: var(--text-muted); display: flex; gap: 10px; }
+        .price-list li i { color: var(--primary); }
+
+        /* Mobile Install Grid */
+        .mobile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        @media (max-width: 600px) { .mobile-grid { grid-template-columns: 1fr; } }
+
+        /* Buttons */
+        .btn { display: inline-block; padding: 12px 30px; border-radius: 50px; text-decoration: none; font-weight: 600; text-align: center; transition: 0.2s; margin-top: 10px; }
+        .btn-primary { background: var(--primary); color: #0f172a; }
+        .btn-outline { background: transparent; border: 1px solid var(--border); color: white; }
+        .btn:hover { opacity: 0.9; transform: translateY(-2px); }
+
+        /* Crypto */
+        .crypto-box { background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; margin-top: 10px; word-break: break-all; border: 1px solid var(--border); color: #22d3ee; text-align: center; }
+
+        @media (max-width: 768px) { h1 { font-size: 2.2rem; } .nav-links { display: none; } }
+    </style>
+</head>
+<body>
+
+    <header class="doc-header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">Kasi<span>Docs</span></a>
+            <nav class="nav-links">
+                <a href="#about">About</a>
+                <a href="#install">Installation</a>
+                <a href="#commercial">Pricing</a>
+                <a href="index.html" style="color: white; border: 1px solid var(--border); padding: 5px 15px; border-radius: 4px;">Back to Portfolio</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <div class="doc-hero">
+            <span class="badge">Open Source Project</span>
+            <h1>Kasi: The Privacy-First, <br><span style="color: var(--primary);">Self-Hosted Budget Manager</span></h1>
+            <p style="font-size: 1.2rem; max-width: 700px;">
+                Kasi is a lightweight, open-source expense tracking solution designed for individuals, freelancers, and project managers who value data privacy.
+            </p>
+            <p>
+                Unlike traditional finance apps that store your financial data on third-party servers, <strong>Kasi is designed to be Self-Hosted</strong>. This means your data stays on your own server or device—100% under your control.
+            </p>
+            <div style="display: flex; gap: 15px; margin-top: 20px;">
+                <a href="#server-setup" class="btn btn-primary">Start Installation</a>
+                <a href="#commercial" class="btn btn-outline">View Managed Plans</a>
+            </div>
+        </div>
+
+        <section id="features">
+            <h2><i class="fas fa-star"></i> Why Choose Kasi?</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <i class="fas fa-user-shield"></i>
+                    <h4>Privacy-First</h4>
+                    <p>No tracking, no ads, and no selling of your data. Your finances remain private.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-bolt"></i>
+                    <h4>Ultra-Lightweight</h4>
+                    <p>Built with Go (Golang) and SQLite. Runs efficiently on minimal resources (< 20MB RAM).</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h4>Native-Like PWA</h4>
+                    <p>Works on iOS and Android. Install directly to your home screen without an App Store.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-globe"></i>
+                    <h4>Global Ready</h4>
+                    <p>Supports multi-currency (USD, EUR, GBP, LKR) and multiple languages.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-file-pdf"></i>
+                    <h4>Smart Reporting</h4>
+                    <p>Generate printable PDF reports for monthly expenses or specific events like Weddings or Trips.</p>
+                </div>
+            </div>
+        </section>
+
+        <div style="text-align: center; margin-top: 60px; margin-bottom: 20px;">
+            <span class="badge" style="background: var(--primary); color: #000;">USER MANUAL</span>
+            <h2 style="justify-content: center;">Installation Guide (A-Z)</h2>
+        </div>
+
+        <section id="server-setup">
+            <span class="phase-badge">Phase 1</span>
+            <h2><i class="fas fa-server"></i> Preparing Your Server</h2>
+            <p>Before installing Kasi, you need to prepare your VPS (Ubuntu/Debian) by installing <strong>Docker</strong> and <strong>Docker Compose</strong>.</p>
+            
+            <div class="step-box">
+                <p><strong>Step 1: Update your server packages</strong></p>
+                <div class="code-block">
+                    <div class="code-header">BASH</div>
+sudo apt update && sudo apt upgrade -y
+                </div>
+
+                <p><strong>Step 2: Install Docker (Official Script)</strong></p>
+                <div class="code-block">
+                    <div class="code-header">BASH</div>
+curl -fsSL https://get.docker.com -o get-docker.sh<br>
+sudo sh get-docker.sh
+                </div>
+
+                <p><strong>Step 3: Verify Installation</strong></p>
+                <div class="code-block">
+                    <div class="code-header">BASH</div>
+docker --version<br>
+docker compose version
+                </div>
+                <p>If you see version numbers, your server is ready!</p>
+            </div>
+        </section>
+
+        <section id="install">
+            <span class="phase-badge">Phase 2</span>
+            <h2><i class="fas fa-download"></i> Installing Kasi</h2>
+            <p>Kasi is distributed via Docker Hub. You can get it running with a single command.</p>
+            
+            <div class="step-box">
+                <p><strong>Run this command in your terminal:</strong></p>
+                <div class="code-block">
+                    <div class="code-header">BASH</div>
+docker run -d \<br>
+&nbsp;&nbsp;-p 8080:8080 \<br>
+&nbsp;&nbsp;-v ./kasi-data:/app/data \<br>
+&nbsp;&nbsp;-e SESSION_SECRET="ReplaceWithAStrongPassword" \<br>
+&nbsp;&nbsp;--name kasi \<br>
+&nbsp;&nbsp;--restart unless-stopped \<br>
+&nbsp;&nbsp;amilakothalawalasolo/kasi:latest
+                </div>
+                <ul>
+                    <li><strong>Port:</strong> The app will run on port <code>8080</code>.</li>
+                    <li><strong>Data:</strong> All data is saved in the <code>./kasi-data</code> folder on your machine.</li>
+                    <li><strong>Security:</strong> Change <code>ReplaceWithAStrongPassword</code> to something unique.</li>
+                </ul>
+                <p style="margin-top: 15px; color: #10b981;">✅ Kasi is now running at <code>http://your-server-ip:8080</code></p>
+            </div>
+        </section>
+
+        <section id="mobile">
+            <span class="phase-badge">Phase 3</span>
+            <h2><i class="fas fa-mobile"></i> Installing on Mobile (PWA)</h2>
+            <p>Kasi functions exactly like a native app. You don't need the App Store or Play Store.</p>
+
+            <div class="mobile-grid">
+                <div class="feature-card">
+                    <h4 style="color: #10b981; margin-bottom: 15px;"><i class="fab fa-android"></i> For Android Users</h4>
+                    <ol style="margin-left: 20px; color: var(--text-muted);">
+                        <li>Open Kasi in <strong>Chrome</strong>.</li>
+                        <li>Go to Settings (⚙️ icon in the app).</li>
+                        <li>Tap the <strong>"Install on Android"</strong> button.</li>
+                        <li>Confirm to add it to your Home Screen.</li>
+                    </ol>
+                </div>
+                <div class="feature-card">
+                    <h4 style="color: #0ea5e9; margin-bottom: 15px;"><i class="fab fa-apple"></i> For iPhone (iOS) Users</h4>
+                    <ol style="margin-left: 20px; color: var(--text-muted);">
+                        <li>Open Kasi in <strong>Safari</strong>.</li>
+                        <li>Tap the <strong>Share Button</strong> (Square with an arrow up).</li>
+                        <li>Scroll down and select <strong>"Add to Home Screen"</strong>.</li>
+                        <li>Tap Add. The app will open in full-screen mode.</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section id="usage">
+            <span class="phase-badge">Phase 4</span>
+            <h2><i class="fas fa-cogs"></i> Setup & Management</h2>
+            
+            <div class="step-box" style="border-left-color: #f59e0b;">
+                <h4 style="color: #f59e0b; margin-bottom: 10px;">Default Login</h4>
+                <p>Username: <code>admin</code> | Password: <code>admin123</code></p>
+                <small><em>(Note: Change these immediately after logging in!)</em></small>
+            </div>
+
+            <h3>Admin Features (Your Data, Your Rules)</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4><i class="fas fa-download"></i> Instant Backup</h4>
+                    <p>Click "Download Backup" in the Admin panel to save your data locally. You own your data.</p>
+                </div>
+                <div class="feature-card">
+                    <h4><i class="fas fa-users"></i> User Management</h4>
+                    <p>Create accounts for family or team members. Reset passwords securely.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="commercial">
+            <h2><i class="fas fa-tags"></i> Commercial Support & Hosting</h2>
+            <p>Kasi is Open Source and free to use. However, if you don't want to deal with servers, I offer managed services.</p>
+
+            <div class="pricing-grid">
+                
+                <div class="price-card">
+                    <div class="price-title">Installation Service</div>
+                    <p style="font-size: 0.9rem; color: var(--text-muted);">I install it on <strong>YOUR</strong> server.</p>
+                    
+                    <div class="price-amount">€50 <span>/ one-time</span></div>
+                    
+                    <ul class="price-list">
+                        <li><i class="fas fa-check"></i> Installation on your VPS</li>
+                        <li><i class="fas fa-check"></i> Domain & SSL Setup</li>
+                        <li><i class="fas fa-check"></i> Firewall Configuration</li>
+                        <li><i class="fas fa-check"></i> <strong>You own the server</strong></li>
+                        <li><i class="fas fa-check"></i> 1 Hour Training Session</li>
+                    </ul>
+                    <a href="mailto:amilakothalawala@gmail.com?subject=Kasi Installation Service" class="btn btn-outline" style="width: 100%;">Order Setup</a>
+                </div>
+
+                <div class="price-card featured">
+                    <div style="position: absolute; top: 0; right: 0; background: var(--primary); color: #000; font-weight: bold; padding: 5px 15px; border-bottom-left-radius: 10px; font-size: 0.8rem;">POPULAR</div>
+                    <div class="price-title">Managed Cloud</div>
+                    <p style="font-size: 0.9rem; color: var(--text-muted);">I host and manage it for you.</p>
+                    
+                    <div class="price-amount">€15 <span>/ month</span></div>
+                    
+                    <ul class="price-list">
+                        <li><i class="fas fa-check"></i> <strong>Fully Managed</strong> Server</li>
+                        <li><i class="fas fa-check"></i> Daily Automated Backups</li>
+                        <li><i class="fas fa-check"></i> Security Updates</li>
+                        <li><i class="fas fa-check"></i> <strong>Download your Data anytime</strong></li>
+                        <li><i class="fas fa-check"></i> <strong>Cancel anytime (No lock-in)</strong></li>
+                    </ul>
+                    <a href="mailto:amilakothalawala@gmail.com?subject=Kasi Managed Cloud Order" class="btn btn-primary" style="width: 100%;">Start Subscription</a>
+                </div>
+
+            </div>
+            
+            <div style="margin-top: 30px; text-align: center; color: var(--text-muted); font-size: 0.9rem;">
+                Payments Accepted via: <span style="color: white; font-weight: bold;">PayPal, Payoneer, Crypto (USDT Only)</span>
+            </div>
+        </section>
+
+        <section id="donate" style="border-bottom: none; text-align: center;">
+            <h2 style="justify-content: center;"><i class="fas fa-heart" style="color: #ef4444;"></i> Support the Project</h2>
+            <p style="max-width: 600px; margin: 0 auto 20px;">
+                If you are self-hosting Kasi for free and find it useful, consider supporting the development.
+            </p>
+            
+            <div style="display: flex; justify-content: center; margin-top: 20px;">
+                <div style="text-align: center; max-width: 500px; width: 100%;">
+                    <strong style="color: #26A17B; display: block; margin-bottom: 10px;">USDT (TRC20)</strong>
+                    <div class="crypto-box">TUvyxMdzrBJgaKvHaPhF4mEQBGA6otoDwE</div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+    
+    <footer style="background: var(--bg-panel); padding: 40px 0; border-top: 1px solid var(--border); text-align: center; margin-top: 40px;">
+        <div class="container">
+            <p style="color: var(--text-muted); font-size: 0.9rem;">&copy; 2026 Kasi Project. Maintained by <a href="index.html" style="color: var(--primary); text-decoration: none;">Amila Kothalawala</a>.</p>
+            <p style="font-size: 0.8rem; color: #475569; margin-top: 10px;">Released under MIT License.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
